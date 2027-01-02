@@ -1,27 +1,11 @@
-import { Bill } from './components/Bill'
-import { Demo } from './components/Demo'
-import { Devices } from './components/Devices'
-import { Hero } from './components/Hero'
-import { Journey } from './components/Journey'
-import { Local } from './components/Local'
-import { Nav } from './components/Nav'
-import { Pricing } from './components/Pricing'
-import { Questions } from './components/Questions'
+import { useLayoutEffect, useRef } from 'react'
+import { mountCounter } from './counter/engine'
+import { useLang } from './lang'
 
+/** React only chooses the language. The page itself is drawn and moved by src/counter. */
 export function App() {
-  return (
-    <>
-      <Nav />
-      <main>
-        <Hero />
-        <Journey />
-        <Devices />
-        <Bill />
-        <Local />
-        <Pricing />
-        <Questions />
-        <Demo />
-      </main>
-    </>
-  )
+  const { lang, t, setLang } = useLang()
+  const root = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => mountCounter(root.current!, lang, t, () => setLang(lang === 'en' ? 'fr' : 'en')), [lang, t, setLang])
+  return <div ref={root} />
 }
